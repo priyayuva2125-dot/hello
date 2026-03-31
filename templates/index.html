@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Uber Customer</title>
+<link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+
+<body>
+
+<h1>🚕 Uber Customer Management</h1>
+
+<div class="form-box">
+<form action="/insert" method="post" id="customerForm">
+
+<input type="text" name="name" id="name" placeholder="Customer Name" required>
+<input type="text" name="mobile" id="mobile" placeholder="Mobile" required>
+<input type="number" name="amount" id="amount" placeholder="Amount" required>
+<input type="text" name="location" id="location" placeholder="Location" required>
+
+<button type="submit" id="submitBtn">Add Customer</button>
+
+</form>
+</div>
+
+<table>
+<tr>
+<th>Name</th>
+<th>Mobile</th>
+<th>Amount</th>
+<th>Location</th>
+<th>Update</th>
+<th>Delete</th>
+</tr>
+
+{% for row in records %}
+<tr>
+<td>{{row[0]}}</td>
+<td>{{row[1]}}</td>
+<td>{{row[2]}}</td>
+<td>{{row[3]}}</td>
+
+<td>
+<button onclick="editData('{{row[0]}}','{{row[1]}}','{{row[2]}}','{{row[3]}}')">
+Edit
+</button>
+</td>
+
+<td>
+<a href="/delete/{{row[1]}}" class="delete">Delete</a>
+</td>
+
+</tr>
+{% endfor %}
+
+</table>
+
+<script>
+
+function editData(name,mobile,amount,location){
+
+document.getElementById("name").value = name;
+document.getElementById("mobile").value = mobile;
+document.getElementById("amount").value = amount;
+document.getElementById("location").value = location;
+
+document.getElementById("customerForm").action="/update";
+
+document.getElementById("submitBtn").innerHTML="Update Customer";
+
+}
+
+</script>
+<p><center>YUVA</center></p>
+</body>
+</html>
